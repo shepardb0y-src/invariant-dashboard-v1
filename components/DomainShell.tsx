@@ -1,4 +1,5 @@
 "use client";
+import { pressureGate } from "@/lib/pressureGate";
 
 import React from "react";
 import type { ControlRoomState } from "@/lib/storage";
@@ -8,10 +9,28 @@ const domains: Domain[] = ["Workout", "Cannabis", "Coding"];
 
 export default function DomainShell({ state }: { state: ControlRoomState }) {
   const [active, setActive] = React.useState<Domain>("Workout");
+  const gate = pressureGate(state);
 
   return (
     <section className="rounded-2xl border border-white/10 bg-white/5 p-4">
       <h2 className="text-lg font-semibold">Domains</h2>
+
+
+      <div className="mt-4 rounded-lg border p-3">
+  <div className="text-sm font-semibold">
+    Pressure Gate: {gate.mode}
+  </div>
+
+  <div className="text-sm text-gray-600 mt-1">
+    {gate.message}
+  </div>
+
+  <ul className="text-sm mt-2 list-disc list-inside">
+    {gate.allowedActions.map((a) => (
+      <li key={a}>{a}</li>
+    ))}
+  </ul>
+</div>
 
       <div className="mt-3 flex flex-wrap gap-2">
         {domains.map((d) => (
