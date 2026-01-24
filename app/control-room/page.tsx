@@ -33,7 +33,7 @@ export default function ControlRoomPage() {
       <header className="mb-4">
         <h1 className="text-2xl font-bold">Control Room</h1>
         <p className="mt-1 text-sm text-white/70">
-          Day 3 Complete: Orientation + Persistence + Domain Shell + Pressure Gates
+          Day 4 Complete: Orientation + Persistence + Domain Shell + Pressure Gates + Obedience
         </p>
       </header>
 
