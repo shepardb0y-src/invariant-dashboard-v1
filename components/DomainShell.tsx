@@ -5,9 +5,12 @@ import React from "react";
 import type { ControlRoomState } from "@/lib/storage";
 import { pressureGate } from "@/lib/pressureGate";
 import { codingExecutor } from "@/lib/executors/codingExecutor"; // Option A version that returns { action, steps }
+import { loadLogs, saveLog } from "@/lib/logs";
+
 
 type Domain = "Workout" | "Cannabis" | "Coding";
 const domains: Domain[] = ["Workout", "Cannabis", "Coding"];
+
 
 function msToMMSS(ms: number) {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000));
